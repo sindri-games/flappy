@@ -21,6 +21,10 @@ script Pipe {
             this.transform.position.x = this.home_x;
             place();
         }
+        if this.offset != 0.0 {
+            if Game.started { this.sprite.tint.a = 1.0; }
+            else { this.sprite.tint.a = 0.0; }
+        }
         if !Game.started || Game.dead {
             return;
         }

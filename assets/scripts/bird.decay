@@ -9,18 +9,21 @@ script Bird {
 
     var look: Entity = null;
     var wing: Entity = null;
+    var scarf: Entity = null;
+    var phase: number = 0.0;
     var clock: number = 0.0;
     var tilt: number = 0.0;
 
     fn start() {
         this.look = World.find("BirdLook");
         this.wing = World.find("BirdWing");
+        this.scarf = World.find("Scarf");
         reset();
     }
 
     fn update(dt: number) {
         this.clock += dt;
-        let flap = Input.just_pressed("Space") || Input.just_pressed("W") || Input.just_pressed("ArrowUp")
+        let flap = Input.Keyboard.just_pressed("Space") || Input.Keyboard.just_pressed("W") || Input.Keyboard.just_pressed("ArrowUp")
             || Pointer.just_pressed("Left");
 
         if Game.dead {
@@ -45,21 +48,30 @@ script Bird {
             Physics.set_velocity(this.entity, 0.0, this.flap_speed);
         }
 
+        var beat = 10.0;
         if !Game.started {
-            // Hover on the title screen.
+            // Enlarge only the artwork for the title screen.
             Physics.set_velocity(this.entity, 0.0, 0.0);
-            this.transform.position.y = this.spawn_y + sin(this.clock * 4.0) * 0.25;
-            this.tilt = 0.0;
-            this.wing.transform.scale.y = 0.3 * (0.6 + 0.4 * abs(sin(this.clock * 9.0)));
+            this.transform.position.y = this.spawn_y + sin(this.clock * 4.0) * 0.15;
+            this.look.transform.position = Vec3(0.38 - this.spawn_x, -0.37, 0.0);
+            this.look.transform.scale = Vec3(2.25, 2.25, 1.0);
+            this.tilt = 0.04 * sin(this.clock * 4.0);
         } else {
-            // Nose follows velocity; the wing beats faster while climbing.
+            this.look.transform.position = Vec3(0.0, 0.0, 0.0);
+            this.look.transform.scale = Vec3(1.0, 1.0, 1.0);
             let vy = Physics.velocity_y(this.entity);
             let target = max(min(vy * 0.09, 0.45), -1.3);
             this.tilt += (target - this.tilt) * min(dt * 10.0, 1.0);
-            var beat = 9.0;
-            if vy > 0.0 { beat = 22.0; }
-            this.wing.transform.scale.y = 0.3 * (0.4 + 0.6 * abs(sin(this.clock * beat)));
+            beat = 11.0 + clamp(vy * 2.0, 0.0, 14.0);
         }
+        // Accumulate phase so the stroke stays continuous at the apex.
+        this.phase = (this.phase + beat * dt) % 6.283185;
+        let stroke = sin(this.phase);
+        this.wing.transform.rotation_z = -0.9 * stroke;
+        this.wing.transform.position.y = -0.086 + 0.19 * stroke;
+        this.wing.transform.position.x = -0.327 + 0.09 * stroke * stroke;
+        this.scarf.transform.rotation_z = 0.18 * sin(this.clock * 13.0);
+        this.scarf.transform.position.y = -0.21 - 0.06 * sin(this.clock * 13.0);
         this.look.transform.rotation_z = this.tilt;
 
         for other in Physics.sensor_entered() {

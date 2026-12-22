@@ -1,0 +1,25 @@
+// The far shore is one panorama. Ease across its overscan instead of
+// repeating the lighthouse. The closer, tiled scenery can pass it forever.
+script Coast {
+    var bird: Entity = null;
+    var pan: number = 0.0;
+
+    fn start() {
+        this.bird = World.find("Bird");
+    }
+
+    fn update(dt: number) {
+        let width = max(21.9, Viewport.aspect * 12.0 + 1.6);
+        this.transform.scale = Vec3(width, 12.36, 1.0);
+        if !Game.started {
+            this.pan *= max(0.0, 1.0 - dt * 2.0);
+        } else if !Game.dead {
+            this.pan += (1.0 - this.pan) * Game.speed * 0.023 * dt;
+        }
+        let room = width * 0.5 - Viewport.aspect * 6.0;
+        let center = -max(0.0, room - 2.0) * 0.48;
+        this.transform.position.x = center + 0.72 - 1.44 * this.pan;
+        let target = -clamp(this.bird.transform.position.y * 0.03, -0.16, 0.16);
+        this.transform.position.y += (target - this.transform.position.y) * min(1.0, dt * 3.0);
+    }
+}

@@ -89,3 +89,50 @@ fn a_failed_run_can_restart() {
         "restarted at {x}, {y}"
     );
 }
+
+#[test]
+fn scenery_moves_in_depth_order_and_surf_wraps_without_gaps() {
+    let mut run = Run::open().unwrap();
+    step(&mut run);
+    let layers = [
+        "Bay",
+        "wisp-1",
+        "flock-1",
+        "sail-1",
+        "swell-1",
+        "pipe-a-top",
+        "foam-1",
+    ]
+    .map(|id| run.entity(id).unwrap());
+    let start = layers.map(|entity| run.position(entity)[0]);
+    tap(&mut run);
+    for _ in 0..30 {
+        step(&mut run);
+    }
+    let distances: Vec<_> = layers
+        .iter()
+        .zip(start)
+        .map(|(&entity, x)| x - run.position(entity)[0])
+        .collect();
+    assert!(
+        distances[0] > 0.0 && distances.windows(2).all(|pair| pair[0] < pair[1]),
+        "{distances:?}"
+    );
+
+    // Keep flying until the nearest tile crosses the wrap point.
+    let tiles = [0, 1, 2, 3, 4, 5].map(|i| run.entity(&format!("foam-{i}")).unwrap());
+    for frame in 31..84 {
+        if frame == 46 {
+            tap(&mut run);
+        } else {
+            step(&mut run);
+        }
+        let mut xs = tiles.map(|e| run.position(e)[0]);
+        xs.sort_by(f32::total_cmp);
+        assert!(
+            xs.windows(2).all(|p| (p[1] - p[0] - 6.0).abs() < 0.001),
+            "{xs:?}"
+        );
+    }
+    assert!(run.position(tiles[0])[0] > 0.0);
+}
