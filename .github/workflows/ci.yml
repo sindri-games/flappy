@@ -69,7 +69,7 @@ jobs:
       - name: Install Linux build dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y libasound2-dev libudev-dev pkg-config
+          sudo apt-get install -y libasound2-dev libudev-dev pkg-config libvulkan1 mesa-vulkan-drivers
       - name: Format, lint and test the harness
         working-directory: game
         run: |
@@ -113,6 +113,24 @@ jobs:
           cp -R sindri-engine/crates/sindri-player/pkg/. "$RUNNER_TEMP/web/pkg/"
           test -s "$RUNNER_TEMP/web/index.html"
           test -s "$RUNNER_TEMP/web/pkg/sindri_player_bg.wasm"
+      # Flappy is played upright on a phone. Chromium draws WebGPU through SwiftShader's
+      # Vulkan, which needs the Vulkan loader installed above.
+      - name: Start in a real browser
+        run: |
+          npm install --prefix sindri-engine/scripts/browser
+          npx --prefix sindri-engine/scripts/browser playwright install-deps chromium
+          npx --prefix sindri-engine/scripts/browser playwright install chromium
+          mkdir -p "$RUNNER_TEMP/browser"
+          SINDRI_EXPECT_ASSETS=1 SINDRI_BASE_PATH=/flappy/ \
+            SINDRI_VIEWPORT_WIDTH=390 SINDRI_VIEWPORT_HEIGHT=844 \
+            node sindri-engine/scripts/browser/smoke.mjs "$RUNNER_TEMP/web" "$RUNNER_TEMP/browser/flappy-phone.png"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: flappy-browser-${{ github.run_id }}
+          path: ${{ runner.temp }}/browser
+          if-no-files-found: ignore
+          retention-days: 14
       - uses: actions/upload-artifact@v4
         with:
           name: flappy-web-${{ github.run_id }}
