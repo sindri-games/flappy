@@ -79,12 +79,12 @@
    }
   },
   {
-   "id": "sun",
-   "name": "Sun",
+   "id": "Bay",
+   "name": "Bay",
    "transform_3d": {
     "position": [
-     3.2,
-     3.6,
+     0,
+     0,
      -2
     ],
     "rotation": [
@@ -94,46 +94,38 @@
      1
     ],
     "scale": [
-     2.2,
-     2.2,
+     21.34,
+     12,
      1
     ]
    },
    "components": {
-    "sindri.shape": {
-     "kind": "ellipse",
-     "count": 48.0,
-     "fill": [
-      1.0,
-      0.93,
-      0.55,
-      1.0
+    "sindri.sprite": {
+     "texture": "art/bay.png",
+     "unlit": true,
+     "tint": [
+      1,
+      1,
+      1,
+      1
      ],
-     "stroke": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "stroke_width": 0.0,
-     "corner_radius": 0.0,
-     "dashes": 0.0,
-     "dash_duty": 0.5,
-     "sweep_start": 0.0,
-     "sweep_turns": 1.0,
-     "blend": "over",
      "layer": 0
+    },
+    "sindri.script": {
+     "source": "scripts/coast.decay",
+     "script": "Coast",
+     "properties": {}
     }
    }
   },
   {
-   "id": "hill-0",
-   "name": "Hill 0",
+   "id": "wisp-0",
+   "name": "wisp-0",
    "transform_3d": {
     "position": [
-     -9,
-     -4.8,
-     -1.5
+     -12,
+     2.7,
+     -1
     ],
     "rotation": [
      0,
@@ -142,166 +134,438 @@
      1
     ],
     "scale": [
-     9,
+     4,
+     0.6666666666666666,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "art/cloud.png",
+     "unlit": true,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "layer": 1
+    },
+    "sindri.script": {
+     "source": "scripts/drift.decay",
+     "script": "Drift",
+     "properties": {
+      "factor": 0.11,
+      "idle": 0.044,
+      "span": 36
+     }
+    }
+   }
+  },
+  {
+   "id": "flock-0",
+   "name": "flock-0",
+   "transform_3d": {
+    "position": [
+     -10,
+     3,
+     -1
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.6,
+     0.58,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "art/gulls.png",
+     "unlit": true,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "layer": 2
+    },
+    "sindri.script": {
+     "source": "scripts/drift.decay",
+     "script": "Drift",
+     "properties": {
+      "factor": 0.26,
+      "idle": 0.1,
+      "span": 36
+     }
+    }
+   }
+  },
+  {
+   "id": "sail-0",
+   "name": "sail-0",
+   "transform_3d": {
+    "position": [
+     -12,
+     -4.31,
+     -1
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     0.98,
+     0.81,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "art/boat.png",
+     "unlit": true,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "layer": 3
+    },
+    "sindri.script": {
+     "source": "scripts/drift.decay",
+     "script": "Drift",
+     "properties": {
+      "factor": 0.43,
+      "idle": 0.058,
+      "span": 36
+     }
+    }
+   }
+  },
+  {
+   "id": "wisp-1",
+   "name": "wisp-1",
+   "transform_3d": {
+    "position": [
+     -5,
+     3.6,
+     -1
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     3,
+     0.5,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "art/cloud.png",
+     "unlit": true,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "layer": 1
+    },
+    "sindri.script": {
+     "source": "scripts/drift.decay",
+     "script": "Drift",
+     "properties": {
+      "factor": 0.11,
+      "idle": 0.044,
+      "span": 36
+     }
+    }
+   }
+  },
+  {
+   "id": "flock-1",
+   "name": "flock-1",
+   "transform_3d": {
+    "position": [
+     -3,
+     0.9,
+     -1
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.6,
+     0.58,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "art/gulls.png",
+     "unlit": true,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "layer": 2
+    },
+    "sindri.script": {
+     "source": "scripts/drift.decay",
+     "script": "Drift",
+     "properties": {
+      "factor": 0.26,
+      "idle": 0.1,
+      "span": 36
+     }
+    }
+   }
+  },
+  {
+   "id": "sail-1",
+   "name": "sail-1",
+   "transform_3d": {
+    "position": [
+     -5,
+     -4.31,
+     -1
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     0.98,
+     0.81,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "art/boat.png",
+     "unlit": true,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "layer": 3
+    },
+    "sindri.script": {
+     "source": "scripts/drift.decay",
+     "script": "Drift",
+     "properties": {
+      "factor": 0.43,
+      "idle": 0.058,
+      "span": 36
+     }
+    }
+   }
+  },
+  {
+   "id": "wisp-2",
+   "name": "wisp-2",
+   "transform_3d": {
+    "position": [
+     4,
+     1.8,
+     -1
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     6,
+     1.0,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "art/cloud.png",
+     "unlit": true,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "layer": 1
+    },
+    "sindri.script": {
+     "source": "scripts/drift.decay",
+     "script": "Drift",
+     "properties": {
+      "factor": 0.11,
+      "idle": 0.044,
+      "span": 36
+     }
+    }
+   }
+  },
+  {
+   "id": "flock-2",
+   "name": "flock-2",
+   "transform_3d": {
+    "position": [
+     6,
+     3.3,
+     -1
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1.6,
+     0.58,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "art/gulls.png",
+     "unlit": true,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "layer": 2
+    },
+    "sindri.script": {
+     "source": "scripts/drift.decay",
+     "script": "Drift",
+     "properties": {
+      "factor": 0.26,
+      "idle": 0.1,
+      "span": 36
+     }
+    }
+   }
+  },
+  {
+   "id": "sail-2",
+   "name": "sail-2",
+   "transform_3d": {
+    "position": [
+     4,
+     -4.31,
+     -1
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     0.98,
+     0.81,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "art/boat.png",
+     "unlit": true,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "layer": 3
+    },
+    "sindri.script": {
+     "source": "scripts/drift.decay",
+     "script": "Drift",
+     "properties": {
+      "factor": 0.43,
+      "idle": 0.058,
+      "span": 36
+     }
+    }
+   }
+  },
+  {
+   "id": "wisp-3",
+   "name": "wisp-3",
+   "transform_3d": {
+    "position": [
+     13,
+     4.6,
+     -1
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
      5,
+     0.8333333333333334,
      1
     ]
    },
    "components": {
-    "sindri.shape": {
-     "kind": "ellipse",
-     "count": 48.0,
-     "fill": [
-      0.46,
-      0.8,
-      0.62,
+    "sindri.sprite": {
+     "texture": "art/cloud.png",
+     "unlit": true,
+     "tint": [
+      1,
+      1,
+      1,
       1
      ],
-     "stroke": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "stroke_width": 0.0,
-     "corner_radius": 0.0,
-     "dashes": 0.0,
-     "dash_duty": 0.5,
-     "sweep_start": 0.0,
-     "sweep_turns": 1.0,
-     "blend": "over",
      "layer": 1
     },
     "sindri.script": {
      "source": "scripts/drift.decay",
      "script": "Drift",
      "properties": {
-      "factor": 0.15,
-      "span": 32.0
+      "factor": 0.11,
+      "idle": 0.044,
+      "span": 36
      }
     }
    }
   },
   {
-   "id": "hill-1",
-   "name": "Hill 1",
-   "transform_3d": {
-    "position": [
-     -1,
-     -4.8,
-     -1.5
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     11,
-     6.5,
-     1
-    ]
-   },
-   "components": {
-    "sindri.shape": {
-     "kind": "ellipse",
-     "count": 48.0,
-     "fill": [
-      0.42,
-      0.76,
-      0.58,
-      1
-     ],
-     "stroke": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "stroke_width": 0.0,
-     "corner_radius": 0.0,
-     "dashes": 0.0,
-     "dash_duty": 0.5,
-     "sweep_start": 0.0,
-     "sweep_turns": 1.0,
-     "blend": "over",
-     "layer": 1
-    },
-    "sindri.script": {
-     "source": "scripts/drift.decay",
-     "script": "Drift",
-     "properties": {
-      "factor": 0.15,
-      "span": 32.0
-     }
-    }
-   }
-  },
-  {
-   "id": "hill-2",
-   "name": "Hill 2",
-   "transform_3d": {
-    "position": [
-     8,
-     -4.8,
-     -1.5
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     10,
-     5.5,
-     1
-    ]
-   },
-   "components": {
-    "sindri.shape": {
-     "kind": "ellipse",
-     "count": 48.0,
-     "fill": [
-      0.46,
-      0.8,
-      0.62,
-      1
-     ],
-     "stroke": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "stroke_width": 0.0,
-     "corner_radius": 0.0,
-     "dashes": 0.0,
-     "dash_duty": 0.5,
-     "sweep_start": 0.0,
-     "sweep_turns": 1.0,
-     "blend": "over",
-     "layer": 1
-    },
-    "sindri.script": {
-     "source": "scripts/drift.decay",
-     "script": "Drift",
-     "properties": {
-      "factor": 0.15,
-      "span": 32.0
-     }
-    }
-   }
-  },
-  {
-   "id": "hill-3",
-   "name": "Hill 3",
+   "id": "flock-3",
+   "name": "flock-3",
    "transform_3d": {
     "position": [
      15,
-     -4.8,
-     -1.5
+     2,
+     -1
     ],
     "rotation": [
      0,
@@ -310,54 +574,42 @@
      1
     ],
     "scale": [
-     9,
-     6,
+     1.6,
+     0.58,
      1
     ]
    },
    "components": {
-    "sindri.shape": {
-     "kind": "ellipse",
-     "count": 48.0,
-     "fill": [
-      0.42,
-      0.76,
-      0.58,
+    "sindri.sprite": {
+     "texture": "art/gulls.png",
+     "unlit": true,
+     "tint": [
+      1,
+      1,
+      1,
       1
      ],
-     "stroke": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "stroke_width": 0.0,
-     "corner_radius": 0.0,
-     "dashes": 0.0,
-     "dash_duty": 0.5,
-     "sweep_start": 0.0,
-     "sweep_turns": 1.0,
-     "blend": "over",
-     "layer": 1
+     "layer": 2
     },
     "sindri.script": {
      "source": "scripts/drift.decay",
      "script": "Drift",
      "properties": {
-      "factor": 0.15,
-      "span": 32.0
+      "factor": 0.26,
+      "idle": 0.1,
+      "span": 36
      }
     }
    }
   },
   {
-   "id": "cloud-0-0",
-   "name": "Cloud 0.0",
+   "id": "sail-3",
+   "name": "sail-3",
    "transform_3d": {
     "position": [
-     -8.0,
-     3.8,
-     -1.8
+     13,
+     -4.31,
+     -1
     ],
     "rotation": [
      0,
@@ -366,841 +618,30 @@
      1
     ],
     "scale": [
-     2.2,
-     1.1,
+     0.98,
+     0.81,
      1
     ]
    },
    "components": {
-    "sindri.shape": {
-     "kind": "ellipse",
-     "count": 32.0,
-     "fill": [
+    "sindri.sprite": {
+     "texture": "art/boat.png",
+     "unlit": true,
+     "tint": [
       1,
       1,
       1,
-      0.92
+      1
      ],
-     "stroke": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "stroke_width": 0.0,
-     "corner_radius": 0.0,
-     "dashes": 0.0,
-     "dash_duty": 0.5,
-     "sweep_start": 0.0,
-     "sweep_turns": 1.0,
-     "blend": "over",
-     "layer": 1
+     "layer": 3
     },
     "sindri.script": {
      "source": "scripts/drift.decay",
      "script": "Drift",
      "properties": {
-      "factor": 0.3,
-      "span": 32.0,
-      "idle": 0.25
-     }
-    }
-   }
-  },
-  {
-   "id": "cloud-0-1",
-   "name": "Cloud 0.1",
-   "transform_3d": {
-    "position": [
-     -8.9,
-     3.5999999999999996,
-     -1.8
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.4,
-     0.8,
-     1
-    ]
-   },
-   "components": {
-    "sindri.shape": {
-     "kind": "ellipse",
-     "count": 32.0,
-     "fill": [
-      1,
-      1,
-      1,
-      0.92
-     ],
-     "stroke": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "stroke_width": 0.0,
-     "corner_radius": 0.0,
-     "dashes": 0.0,
-     "dash_duty": 0.5,
-     "sweep_start": 0.0,
-     "sweep_turns": 1.0,
-     "blend": "over",
-     "layer": 1
-    },
-    "sindri.script": {
-     "source": "scripts/drift.decay",
-     "script": "Drift",
-     "properties": {
-      "factor": 0.3,
-      "span": 32.0,
-      "idle": 0.25
-     }
-    }
-   }
-  },
-  {
-   "id": "cloud-0-2",
-   "name": "Cloud 0.2",
-   "transform_3d": {
-    "position": [
-     -7.1,
-     3.5999999999999996,
-     -1.8
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.6,
-     0.8,
-     1
-    ]
-   },
-   "components": {
-    "sindri.shape": {
-     "kind": "ellipse",
-     "count": 32.0,
-     "fill": [
-      1,
-      1,
-      1,
-      0.92
-     ],
-     "stroke": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "stroke_width": 0.0,
-     "corner_radius": 0.0,
-     "dashes": 0.0,
-     "dash_duty": 0.5,
-     "sweep_start": 0.0,
-     "sweep_turns": 1.0,
-     "blend": "over",
-     "layer": 1
-    },
-    "sindri.script": {
-     "source": "scripts/drift.decay",
-     "script": "Drift",
-     "properties": {
-      "factor": 0.3,
-      "span": 32.0,
-      "idle": 0.25
-     }
-    }
-   }
-  },
-  {
-   "id": "cloud-1-0",
-   "name": "Cloud 1.0",
-   "transform_3d": {
-    "position": [
-     -2.0,
-     2.6,
-     -1.8
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.54,
-     0.77,
-     1
-    ]
-   },
-   "components": {
-    "sindri.shape": {
-     "kind": "ellipse",
-     "count": 32.0,
-     "fill": [
-      1,
-      1,
-      1,
-      0.92
-     ],
-     "stroke": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "stroke_width": 0.0,
-     "corner_radius": 0.0,
-     "dashes": 0.0,
-     "dash_duty": 0.5,
-     "sweep_start": 0.0,
-     "sweep_turns": 1.0,
-     "blend": "over",
-     "layer": 1
-    },
-    "sindri.script": {
-     "source": "scripts/drift.decay",
-     "script": "Drift",
-     "properties": {
-      "factor": 0.3,
-      "span": 32.0,
-      "idle": 0.25
-     }
-    }
-   }
-  },
-  {
-   "id": "cloud-1-1",
-   "name": "Cloud 1.1",
-   "transform_3d": {
-    "position": [
-     -2.63,
-     2.46,
-     -1.8
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     0.9799999999999999,
-     0.5599999999999999,
-     1
-    ]
-   },
-   "components": {
-    "sindri.shape": {
-     "kind": "ellipse",
-     "count": 32.0,
-     "fill": [
-      1,
-      1,
-      1,
-      0.92
-     ],
-     "stroke": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "stroke_width": 0.0,
-     "corner_radius": 0.0,
-     "dashes": 0.0,
-     "dash_duty": 0.5,
-     "sweep_start": 0.0,
-     "sweep_turns": 1.0,
-     "blend": "over",
-     "layer": 1
-    },
-    "sindri.script": {
-     "source": "scripts/drift.decay",
-     "script": "Drift",
-     "properties": {
-      "factor": 0.3,
-      "span": 32.0,
-      "idle": 0.25
-     }
-    }
-   }
-  },
-  {
-   "id": "cloud-1-2",
-   "name": "Cloud 1.2",
-   "transform_3d": {
-    "position": [
-     -1.37,
-     2.46,
-     -1.8
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.1199999999999999,
-     0.5599999999999999,
-     1
-    ]
-   },
-   "components": {
-    "sindri.shape": {
-     "kind": "ellipse",
-     "count": 32.0,
-     "fill": [
-      1,
-      1,
-      1,
-      0.92
-     ],
-     "stroke": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "stroke_width": 0.0,
-     "corner_radius": 0.0,
-     "dashes": 0.0,
-     "dash_duty": 0.5,
-     "sweep_start": 0.0,
-     "sweep_turns": 1.0,
-     "blend": "over",
-     "layer": 1
-    },
-    "sindri.script": {
-     "source": "scripts/drift.decay",
-     "script": "Drift",
-     "properties": {
-      "factor": 0.3,
-      "span": 32.0,
-      "idle": 0.25
-     }
-    }
-   }
-  },
-  {
-   "id": "cloud-2-0",
-   "name": "Cloud 2.0",
-   "transform_3d": {
-    "position": [
-     4.0,
-     4.4,
-     -1.8
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     2.64,
-     1.32,
-     1
-    ]
-   },
-   "components": {
-    "sindri.shape": {
-     "kind": "ellipse",
-     "count": 32.0,
-     "fill": [
-      1,
-      1,
-      1,
-      0.92
-     ],
-     "stroke": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "stroke_width": 0.0,
-     "corner_radius": 0.0,
-     "dashes": 0.0,
-     "dash_duty": 0.5,
-     "sweep_start": 0.0,
-     "sweep_turns": 1.0,
-     "blend": "over",
-     "layer": 1
-    },
-    "sindri.script": {
-     "source": "scripts/drift.decay",
-     "script": "Drift",
-     "properties": {
-      "factor": 0.3,
-      "span": 32.0,
-      "idle": 0.25
-     }
-    }
-   }
-  },
-  {
-   "id": "cloud-2-1",
-   "name": "Cloud 2.1",
-   "transform_3d": {
-    "position": [
-     2.92,
-     4.16,
-     -1.8
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.68,
-     0.96,
-     1
-    ]
-   },
-   "components": {
-    "sindri.shape": {
-     "kind": "ellipse",
-     "count": 32.0,
-     "fill": [
-      1,
-      1,
-      1,
-      0.92
-     ],
-     "stroke": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "stroke_width": 0.0,
-     "corner_radius": 0.0,
-     "dashes": 0.0,
-     "dash_duty": 0.5,
-     "sweep_start": 0.0,
-     "sweep_turns": 1.0,
-     "blend": "over",
-     "layer": 1
-    },
-    "sindri.script": {
-     "source": "scripts/drift.decay",
-     "script": "Drift",
-     "properties": {
-      "factor": 0.3,
-      "span": 32.0,
-      "idle": 0.25
-     }
-    }
-   }
-  },
-  {
-   "id": "cloud-2-2",
-   "name": "Cloud 2.2",
-   "transform_3d": {
-    "position": [
-     5.08,
-     4.16,
-     -1.8
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.92,
-     0.96,
-     1
-    ]
-   },
-   "components": {
-    "sindri.shape": {
-     "kind": "ellipse",
-     "count": 32.0,
-     "fill": [
-      1,
-      1,
-      1,
-      0.92
-     ],
-     "stroke": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "stroke_width": 0.0,
-     "corner_radius": 0.0,
-     "dashes": 0.0,
-     "dash_duty": 0.5,
-     "sweep_start": 0.0,
-     "sweep_turns": 1.0,
-     "blend": "over",
-     "layer": 1
-    },
-    "sindri.script": {
-     "source": "scripts/drift.decay",
-     "script": "Drift",
-     "properties": {
-      "factor": 0.3,
-      "span": 32.0,
-      "idle": 0.25
-     }
-    }
-   }
-  },
-  {
-   "id": "cloud-3-0",
-   "name": "Cloud 3.0",
-   "transform_3d": {
-    "position": [
-     10.0,
-     3.0,
-     -1.8
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.7600000000000002,
-     0.8800000000000001,
-     1
-    ]
-   },
-   "components": {
-    "sindri.shape": {
-     "kind": "ellipse",
-     "count": 32.0,
-     "fill": [
-      1,
-      1,
-      1,
-      0.92
-     ],
-     "stroke": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "stroke_width": 0.0,
-     "corner_radius": 0.0,
-     "dashes": 0.0,
-     "dash_duty": 0.5,
-     "sweep_start": 0.0,
-     "sweep_turns": 1.0,
-     "blend": "over",
-     "layer": 1
-    },
-    "sindri.script": {
-     "source": "scripts/drift.decay",
-     "script": "Drift",
-     "properties": {
-      "factor": 0.3,
-      "span": 32.0,
-      "idle": 0.25
-     }
-    }
-   }
-  },
-  {
-   "id": "cloud-3-1",
-   "name": "Cloud 3.1",
-   "transform_3d": {
-    "position": [
-     9.28,
-     2.84,
-     -1.8
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.1199999999999999,
-     0.6400000000000001,
-     1
-    ]
-   },
-   "components": {
-    "sindri.shape": {
-     "kind": "ellipse",
-     "count": 32.0,
-     "fill": [
-      1,
-      1,
-      1,
-      0.92
-     ],
-     "stroke": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "stroke_width": 0.0,
-     "corner_radius": 0.0,
-     "dashes": 0.0,
-     "dash_duty": 0.5,
-     "sweep_start": 0.0,
-     "sweep_turns": 1.0,
-     "blend": "over",
-     "layer": 1
-    },
-    "sindri.script": {
-     "source": "scripts/drift.decay",
-     "script": "Drift",
-     "properties": {
-      "factor": 0.3,
-      "span": 32.0,
-      "idle": 0.25
-     }
-    }
-   }
-  },
-  {
-   "id": "cloud-3-2",
-   "name": "Cloud 3.2",
-   "transform_3d": {
-    "position": [
-     10.72,
-     2.84,
-     -1.8
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.2800000000000002,
-     0.6400000000000001,
-     1
-    ]
-   },
-   "components": {
-    "sindri.shape": {
-     "kind": "ellipse",
-     "count": 32.0,
-     "fill": [
-      1,
-      1,
-      1,
-      0.92
-     ],
-     "stroke": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "stroke_width": 0.0,
-     "corner_radius": 0.0,
-     "dashes": 0.0,
-     "dash_duty": 0.5,
-     "sweep_start": 0.0,
-     "sweep_turns": 1.0,
-     "blend": "over",
-     "layer": 1
-    },
-    "sindri.script": {
-     "source": "scripts/drift.decay",
-     "script": "Drift",
-     "properties": {
-      "factor": 0.3,
-      "span": 32.0,
-      "idle": 0.25
-     }
-    }
-   }
-  },
-  {
-   "id": "cloud-4-0",
-   "name": "Cloud 4.0",
-   "transform_3d": {
-    "position": [
-     15.0,
-     4.2,
-     -1.8
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     2.2,
-     1.1,
-     1
-    ]
-   },
-   "components": {
-    "sindri.shape": {
-     "kind": "ellipse",
-     "count": 32.0,
-     "fill": [
-      1,
-      1,
-      1,
-      0.92
-     ],
-     "stroke": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "stroke_width": 0.0,
-     "corner_radius": 0.0,
-     "dashes": 0.0,
-     "dash_duty": 0.5,
-     "sweep_start": 0.0,
-     "sweep_turns": 1.0,
-     "blend": "over",
-     "layer": 1
-    },
-    "sindri.script": {
-     "source": "scripts/drift.decay",
-     "script": "Drift",
-     "properties": {
-      "factor": 0.3,
-      "span": 32.0,
-      "idle": 0.25
-     }
-    }
-   }
-  },
-  {
-   "id": "cloud-4-1",
-   "name": "Cloud 4.1",
-   "transform_3d": {
-    "position": [
-     14.1,
-     4.0,
-     -1.8
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.4,
-     0.8,
-     1
-    ]
-   },
-   "components": {
-    "sindri.shape": {
-     "kind": "ellipse",
-     "count": 32.0,
-     "fill": [
-      1,
-      1,
-      1,
-      0.92
-     ],
-     "stroke": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "stroke_width": 0.0,
-     "corner_radius": 0.0,
-     "dashes": 0.0,
-     "dash_duty": 0.5,
-     "sweep_start": 0.0,
-     "sweep_turns": 1.0,
-     "blend": "over",
-     "layer": 1
-    },
-    "sindri.script": {
-     "source": "scripts/drift.decay",
-     "script": "Drift",
-     "properties": {
-      "factor": 0.3,
-      "span": 32.0,
-      "idle": 0.25
-     }
-    }
-   }
-  },
-  {
-   "id": "cloud-4-2",
-   "name": "Cloud 4.2",
-   "transform_3d": {
-    "position": [
-     15.9,
-     4.0,
-     -1.8
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1.6,
-     0.8,
-     1
-    ]
-   },
-   "components": {
-    "sindri.shape": {
-     "kind": "ellipse",
-     "count": 32.0,
-     "fill": [
-      1,
-      1,
-      1,
-      0.92
-     ],
-     "stroke": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "stroke_width": 0.0,
-     "corner_radius": 0.0,
-     "dashes": 0.0,
-     "dash_duty": 0.5,
-     "sweep_start": 0.0,
-     "sweep_turns": 1.0,
-     "blend": "over",
-     "layer": 1
-    },
-    "sindri.script": {
-     "source": "scripts/drift.decay",
-     "script": "Drift",
-     "properties": {
-      "factor": 0.3,
-      "span": 32.0,
-      "idle": 0.25
+      "factor": 0.43,
+      "idle": 0.058,
+      "span": 36
      }
     }
    }
@@ -1233,30 +674,6 @@
       "hazard"
      ]
     },
-    "sindri.shape": {
-     "kind": "rect",
-     "count": 4.0,
-     "fill": [
-      0.36,
-      0.78,
-      0.22,
-      1.0
-     ],
-     "stroke": [
-      0.12,
-      0.33,
-      0.07,
-      1.0
-     ],
-     "stroke_width": 0.08,
-     "corner_radius": 0.04,
-     "dashes": 0.0,
-     "dash_duty": 0.5,
-     "sweep_start": 0.0,
-     "sweep_turns": 1.0,
-     "blend": "over",
-     "layer": 3
-    },
     "sindri.physics2d.collider": {
      "shape": {
       "shape": "box",
@@ -1285,6 +702,17 @@
       "offset": 6.7,
       "seed": 1.0
      }
+    },
+    "sindri.sprite": {
+     "texture": "art/tower.png",
+     "unlit": true,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "layer": 4
     }
    }
   },
@@ -1316,30 +744,6 @@
       "hazard"
      ]
     },
-    "sindri.shape": {
-     "kind": "rect",
-     "count": 4.0,
-     "fill": [
-      0.36,
-      0.78,
-      0.22,
-      1.0
-     ],
-     "stroke": [
-      0.12,
-      0.33,
-      0.07,
-      1.0
-     ],
-     "stroke_width": 0.08,
-     "corner_radius": 0.04,
-     "dashes": 0.0,
-     "dash_duty": 0.5,
-     "sweep_start": 0.0,
-     "sweep_turns": 1.0,
-     "blend": "over",
-     "layer": 3
-    },
     "sindri.physics2d.collider": {
      "shape": {
       "shape": "box",
@@ -1368,6 +772,17 @@
       "offset": -6.7,
       "seed": 1.0
      }
+    },
+    "sindri.sprite": {
+     "texture": "art/tower.png",
+     "unlit": true,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "layer": 4
     }
    }
   },
@@ -1399,30 +814,6 @@
       "hazard"
      ]
     },
-    "sindri.shape": {
-     "kind": "rect",
-     "count": 4.0,
-     "fill": [
-      0.44,
-      0.86,
-      0.28,
-      1.0
-     ],
-     "stroke": [
-      0.12,
-      0.33,
-      0.07,
-      1.0
-     ],
-     "stroke_width": 0.08,
-     "corner_radius": 0.1,
-     "dashes": 0.0,
-     "dash_duty": 0.5,
-     "sweep_start": 0.0,
-     "sweep_turns": 1.0,
-     "blend": "over",
-     "layer": 4
-    },
     "sindri.physics2d.collider": {
      "shape": {
       "shape": "box",
@@ -1451,6 +842,17 @@
       "offset": 2.0,
       "seed": 1.0
      }
+    },
+    "sindri.sprite": {
+     "texture": "art/beacon.png",
+     "unlit": true,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "layer": 5
     }
    }
   },
@@ -1482,30 +884,6 @@
       "hazard"
      ]
     },
-    "sindri.shape": {
-     "kind": "rect",
-     "count": 4.0,
-     "fill": [
-      0.44,
-      0.86,
-      0.28,
-      1.0
-     ],
-     "stroke": [
-      0.12,
-      0.33,
-      0.07,
-      1.0
-     ],
-     "stroke_width": 0.08,
-     "corner_radius": 0.1,
-     "dashes": 0.0,
-     "dash_duty": 0.5,
-     "sweep_start": 0.0,
-     "sweep_turns": 1.0,
-     "blend": "over",
-     "layer": 4
-    },
     "sindri.physics2d.collider": {
      "shape": {
       "shape": "box",
@@ -1534,6 +912,17 @@
       "offset": -2.0,
       "seed": 1.0
      }
+    },
+    "sindri.sprite": {
+     "texture": "art/beacon.png",
+     "unlit": true,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "layer": 5
     }
    }
   },
@@ -1624,30 +1013,6 @@
       "hazard"
      ]
     },
-    "sindri.shape": {
-     "kind": "rect",
-     "count": 4.0,
-     "fill": [
-      0.36,
-      0.78,
-      0.22,
-      1.0
-     ],
-     "stroke": [
-      0.12,
-      0.33,
-      0.07,
-      1.0
-     ],
-     "stroke_width": 0.08,
-     "corner_radius": 0.04,
-     "dashes": 0.0,
-     "dash_duty": 0.5,
-     "sweep_start": 0.0,
-     "sweep_turns": 1.0,
-     "blend": "over",
-     "layer": 3
-    },
     "sindri.physics2d.collider": {
      "shape": {
       "shape": "box",
@@ -1676,6 +1041,17 @@
       "offset": 6.7,
       "seed": 2.0
      }
+    },
+    "sindri.sprite": {
+     "texture": "art/tower.png",
+     "unlit": true,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "layer": 4
     }
    }
   },
@@ -1707,30 +1083,6 @@
       "hazard"
      ]
     },
-    "sindri.shape": {
-     "kind": "rect",
-     "count": 4.0,
-     "fill": [
-      0.36,
-      0.78,
-      0.22,
-      1.0
-     ],
-     "stroke": [
-      0.12,
-      0.33,
-      0.07,
-      1.0
-     ],
-     "stroke_width": 0.08,
-     "corner_radius": 0.04,
-     "dashes": 0.0,
-     "dash_duty": 0.5,
-     "sweep_start": 0.0,
-     "sweep_turns": 1.0,
-     "blend": "over",
-     "layer": 3
-    },
     "sindri.physics2d.collider": {
      "shape": {
       "shape": "box",
@@ -1759,6 +1111,17 @@
       "offset": -6.7,
       "seed": 2.0
      }
+    },
+    "sindri.sprite": {
+     "texture": "art/tower.png",
+     "unlit": true,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "layer": 4
     }
    }
   },
@@ -1790,30 +1153,6 @@
       "hazard"
      ]
     },
-    "sindri.shape": {
-     "kind": "rect",
-     "count": 4.0,
-     "fill": [
-      0.44,
-      0.86,
-      0.28,
-      1.0
-     ],
-     "stroke": [
-      0.12,
-      0.33,
-      0.07,
-      1.0
-     ],
-     "stroke_width": 0.08,
-     "corner_radius": 0.1,
-     "dashes": 0.0,
-     "dash_duty": 0.5,
-     "sweep_start": 0.0,
-     "sweep_turns": 1.0,
-     "blend": "over",
-     "layer": 4
-    },
     "sindri.physics2d.collider": {
      "shape": {
       "shape": "box",
@@ -1842,6 +1181,17 @@
       "offset": 2.0,
       "seed": 2.0
      }
+    },
+    "sindri.sprite": {
+     "texture": "art/beacon.png",
+     "unlit": true,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "layer": 5
     }
    }
   },
@@ -1873,30 +1223,6 @@
       "hazard"
      ]
     },
-    "sindri.shape": {
-     "kind": "rect",
-     "count": 4.0,
-     "fill": [
-      0.44,
-      0.86,
-      0.28,
-      1.0
-     ],
-     "stroke": [
-      0.12,
-      0.33,
-      0.07,
-      1.0
-     ],
-     "stroke_width": 0.08,
-     "corner_radius": 0.1,
-     "dashes": 0.0,
-     "dash_duty": 0.5,
-     "sweep_start": 0.0,
-     "sweep_turns": 1.0,
-     "blend": "over",
-     "layer": 4
-    },
     "sindri.physics2d.collider": {
      "shape": {
       "shape": "box",
@@ -1925,6 +1251,17 @@
       "offset": -2.0,
       "seed": 2.0
      }
+    },
+    "sindri.sprite": {
+     "texture": "art/beacon.png",
+     "unlit": true,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "layer": 5
     }
    }
   },
@@ -2015,30 +1352,6 @@
       "hazard"
      ]
     },
-    "sindri.shape": {
-     "kind": "rect",
-     "count": 4.0,
-     "fill": [
-      0.36,
-      0.78,
-      0.22,
-      1.0
-     ],
-     "stroke": [
-      0.12,
-      0.33,
-      0.07,
-      1.0
-     ],
-     "stroke_width": 0.08,
-     "corner_radius": 0.04,
-     "dashes": 0.0,
-     "dash_duty": 0.5,
-     "sweep_start": 0.0,
-     "sweep_turns": 1.0,
-     "blend": "over",
-     "layer": 3
-    },
     "sindri.physics2d.collider": {
      "shape": {
       "shape": "box",
@@ -2067,6 +1380,17 @@
       "offset": 6.7,
       "seed": 3.0
      }
+    },
+    "sindri.sprite": {
+     "texture": "art/tower.png",
+     "unlit": true,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "layer": 4
     }
    }
   },
@@ -2098,30 +1422,6 @@
       "hazard"
      ]
     },
-    "sindri.shape": {
-     "kind": "rect",
-     "count": 4.0,
-     "fill": [
-      0.36,
-      0.78,
-      0.22,
-      1.0
-     ],
-     "stroke": [
-      0.12,
-      0.33,
-      0.07,
-      1.0
-     ],
-     "stroke_width": 0.08,
-     "corner_radius": 0.04,
-     "dashes": 0.0,
-     "dash_duty": 0.5,
-     "sweep_start": 0.0,
-     "sweep_turns": 1.0,
-     "blend": "over",
-     "layer": 3
-    },
     "sindri.physics2d.collider": {
      "shape": {
       "shape": "box",
@@ -2150,6 +1450,17 @@
       "offset": -6.7,
       "seed": 3.0
      }
+    },
+    "sindri.sprite": {
+     "texture": "art/tower.png",
+     "unlit": true,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "layer": 4
     }
    }
   },
@@ -2181,30 +1492,6 @@
       "hazard"
      ]
     },
-    "sindri.shape": {
-     "kind": "rect",
-     "count": 4.0,
-     "fill": [
-      0.44,
-      0.86,
-      0.28,
-      1.0
-     ],
-     "stroke": [
-      0.12,
-      0.33,
-      0.07,
-      1.0
-     ],
-     "stroke_width": 0.08,
-     "corner_radius": 0.1,
-     "dashes": 0.0,
-     "dash_duty": 0.5,
-     "sweep_start": 0.0,
-     "sweep_turns": 1.0,
-     "blend": "over",
-     "layer": 4
-    },
     "sindri.physics2d.collider": {
      "shape": {
       "shape": "box",
@@ -2233,6 +1520,17 @@
       "offset": 2.0,
       "seed": 3.0
      }
+    },
+    "sindri.sprite": {
+     "texture": "art/beacon.png",
+     "unlit": true,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "layer": 5
     }
    }
   },
@@ -2264,30 +1562,6 @@
       "hazard"
      ]
     },
-    "sindri.shape": {
-     "kind": "rect",
-     "count": 4.0,
-     "fill": [
-      0.44,
-      0.86,
-      0.28,
-      1.0
-     ],
-     "stroke": [
-      0.12,
-      0.33,
-      0.07,
-      1.0
-     ],
-     "stroke_width": 0.08,
-     "corner_radius": 0.1,
-     "dashes": 0.0,
-     "dash_duty": 0.5,
-     "sweep_start": 0.0,
-     "sweep_turns": 1.0,
-     "blend": "over",
-     "layer": 4
-    },
     "sindri.physics2d.collider": {
      "shape": {
       "shape": "box",
@@ -2316,6 +1590,17 @@
       "offset": -2.0,
       "seed": 3.0
      }
+    },
+    "sindri.sprite": {
+     "texture": "art/beacon.png",
+     "unlit": true,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "layer": 5
     }
    }
   },
@@ -2406,30 +1691,6 @@
       "hazard"
      ]
     },
-    "sindri.shape": {
-     "kind": "rect",
-     "count": 4.0,
-     "fill": [
-      0.36,
-      0.78,
-      0.22,
-      1.0
-     ],
-     "stroke": [
-      0.12,
-      0.33,
-      0.07,
-      1.0
-     ],
-     "stroke_width": 0.08,
-     "corner_radius": 0.04,
-     "dashes": 0.0,
-     "dash_duty": 0.5,
-     "sweep_start": 0.0,
-     "sweep_turns": 1.0,
-     "blend": "over",
-     "layer": 3
-    },
     "sindri.physics2d.collider": {
      "shape": {
       "shape": "box",
@@ -2458,6 +1719,17 @@
       "offset": 6.7,
       "seed": 4.0
      }
+    },
+    "sindri.sprite": {
+     "texture": "art/tower.png",
+     "unlit": true,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "layer": 4
     }
    }
   },
@@ -2489,30 +1761,6 @@
       "hazard"
      ]
     },
-    "sindri.shape": {
-     "kind": "rect",
-     "count": 4.0,
-     "fill": [
-      0.36,
-      0.78,
-      0.22,
-      1.0
-     ],
-     "stroke": [
-      0.12,
-      0.33,
-      0.07,
-      1.0
-     ],
-     "stroke_width": 0.08,
-     "corner_radius": 0.04,
-     "dashes": 0.0,
-     "dash_duty": 0.5,
-     "sweep_start": 0.0,
-     "sweep_turns": 1.0,
-     "blend": "over",
-     "layer": 3
-    },
     "sindri.physics2d.collider": {
      "shape": {
       "shape": "box",
@@ -2541,6 +1789,17 @@
       "offset": -6.7,
       "seed": 4.0
      }
+    },
+    "sindri.sprite": {
+     "texture": "art/tower.png",
+     "unlit": true,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "layer": 4
     }
    }
   },
@@ -2572,30 +1831,6 @@
       "hazard"
      ]
     },
-    "sindri.shape": {
-     "kind": "rect",
-     "count": 4.0,
-     "fill": [
-      0.44,
-      0.86,
-      0.28,
-      1.0
-     ],
-     "stroke": [
-      0.12,
-      0.33,
-      0.07,
-      1.0
-     ],
-     "stroke_width": 0.08,
-     "corner_radius": 0.1,
-     "dashes": 0.0,
-     "dash_duty": 0.5,
-     "sweep_start": 0.0,
-     "sweep_turns": 1.0,
-     "blend": "over",
-     "layer": 4
-    },
     "sindri.physics2d.collider": {
      "shape": {
       "shape": "box",
@@ -2624,6 +1859,17 @@
       "offset": 2.0,
       "seed": 4.0
      }
+    },
+    "sindri.sprite": {
+     "texture": "art/beacon.png",
+     "unlit": true,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "layer": 5
     }
    }
   },
@@ -2655,30 +1901,6 @@
       "hazard"
      ]
     },
-    "sindri.shape": {
-     "kind": "rect",
-     "count": 4.0,
-     "fill": [
-      0.44,
-      0.86,
-      0.28,
-      1.0
-     ],
-     "stroke": [
-      0.12,
-      0.33,
-      0.07,
-      1.0
-     ],
-     "stroke_width": 0.08,
-     "corner_radius": 0.1,
-     "dashes": 0.0,
-     "dash_duty": 0.5,
-     "sweep_start": 0.0,
-     "sweep_turns": 1.0,
-     "blend": "over",
-     "layer": 4
-    },
     "sindri.physics2d.collider": {
      "shape": {
       "shape": "box",
@@ -2707,6 +1929,17 @@
       "offset": -2.0,
       "seed": 4.0
      }
+    },
+    "sindri.sprite": {
+     "texture": "art/beacon.png",
+     "unlit": true,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "layer": 5
     }
    }
   },
@@ -2797,30 +2030,6 @@
       "hazard"
      ]
     },
-    "sindri.shape": {
-     "kind": "rect",
-     "count": 4.0,
-     "fill": [
-      0.36,
-      0.78,
-      0.22,
-      1.0
-     ],
-     "stroke": [
-      0.12,
-      0.33,
-      0.07,
-      1.0
-     ],
-     "stroke_width": 0.08,
-     "corner_radius": 0.04,
-     "dashes": 0.0,
-     "dash_duty": 0.5,
-     "sweep_start": 0.0,
-     "sweep_turns": 1.0,
-     "blend": "over",
-     "layer": 3
-    },
     "sindri.physics2d.collider": {
      "shape": {
       "shape": "box",
@@ -2849,6 +2058,17 @@
       "offset": 6.7,
       "seed": 5.0
      }
+    },
+    "sindri.sprite": {
+     "texture": "art/tower.png",
+     "unlit": true,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "layer": 4
     }
    }
   },
@@ -2880,30 +2100,6 @@
       "hazard"
      ]
     },
-    "sindri.shape": {
-     "kind": "rect",
-     "count": 4.0,
-     "fill": [
-      0.36,
-      0.78,
-      0.22,
-      1.0
-     ],
-     "stroke": [
-      0.12,
-      0.33,
-      0.07,
-      1.0
-     ],
-     "stroke_width": 0.08,
-     "corner_radius": 0.04,
-     "dashes": 0.0,
-     "dash_duty": 0.5,
-     "sweep_start": 0.0,
-     "sweep_turns": 1.0,
-     "blend": "over",
-     "layer": 3
-    },
     "sindri.physics2d.collider": {
      "shape": {
       "shape": "box",
@@ -2932,6 +2128,17 @@
       "offset": -6.7,
       "seed": 5.0
      }
+    },
+    "sindri.sprite": {
+     "texture": "art/tower.png",
+     "unlit": true,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "layer": 4
     }
    }
   },
@@ -2963,30 +2170,6 @@
       "hazard"
      ]
     },
-    "sindri.shape": {
-     "kind": "rect",
-     "count": 4.0,
-     "fill": [
-      0.44,
-      0.86,
-      0.28,
-      1.0
-     ],
-     "stroke": [
-      0.12,
-      0.33,
-      0.07,
-      1.0
-     ],
-     "stroke_width": 0.08,
-     "corner_radius": 0.1,
-     "dashes": 0.0,
-     "dash_duty": 0.5,
-     "sweep_start": 0.0,
-     "sweep_turns": 1.0,
-     "blend": "over",
-     "layer": 4
-    },
     "sindri.physics2d.collider": {
      "shape": {
       "shape": "box",
@@ -3015,6 +2198,17 @@
       "offset": 2.0,
       "seed": 5.0
      }
+    },
+    "sindri.sprite": {
+     "texture": "art/beacon.png",
+     "unlit": true,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "layer": 5
     }
    }
   },
@@ -3046,30 +2240,6 @@
       "hazard"
      ]
     },
-    "sindri.shape": {
-     "kind": "rect",
-     "count": 4.0,
-     "fill": [
-      0.44,
-      0.86,
-      0.28,
-      1.0
-     ],
-     "stroke": [
-      0.12,
-      0.33,
-      0.07,
-      1.0
-     ],
-     "stroke_width": 0.08,
-     "corner_radius": 0.1,
-     "dashes": 0.0,
-     "dash_duty": 0.5,
-     "sweep_start": 0.0,
-     "sweep_turns": 1.0,
-     "blend": "over",
-     "layer": 4
-    },
     "sindri.physics2d.collider": {
      "shape": {
       "shape": "box",
@@ -3098,6 +2268,17 @@
       "offset": -2.0,
       "seed": 5.0
      }
+    },
+    "sindri.sprite": {
+     "texture": "art/beacon.png",
+     "unlit": true,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "layer": 5
     }
    }
   },
@@ -3161,12 +2342,12 @@
    }
   },
   {
-   "id": "ground",
-   "name": "Ground",
+   "id": "swell-0",
+   "name": "swell-0",
    "transform_3d": {
     "position": [
-     0,
-     -5.6,
+     -15,
+     -5.36,
      2
     ],
     "rotation": [
@@ -3176,150 +2357,42 @@
      1
     ],
     "scale": [
-     60,
-     1.6,
+     6.015,
+     1.45,
      1
     ]
    },
    "components": {
-    "sindri.shape": {
-     "kind": "rect",
-     "count": 4.0,
-     "fill": [
-      0.87,
-      0.8,
-      0.52,
+    "sindri.sprite": {
+     "texture": "art/surf.png",
+     "unlit": true,
+     "tint": [
+      1,
+      1,
+      1,
       1
      ],
-     "stroke": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "stroke_width": 0.0,
-     "corner_radius": 0.0,
-     "dashes": 0.0,
-     "dash_duty": 0.5,
-     "sweep_start": 0.0,
-     "sweep_turns": 1.0,
-     "blend": "over",
      "layer": 6
-    }
-   }
-  },
-  {
-   "id": "grass",
-   "name": "Grass",
-   "transform_3d": {
-    "position": [
-     0,
-     -4.85,
-     2.1
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     60,
-     0.3,
-     1
-    ]
-   },
-   "components": {
-    "sindri.shape": {
-     "kind": "rect",
-     "count": 4.0,
-     "fill": [
-      0.45,
-      0.8,
-      0.25,
-      1
-     ],
-     "stroke": [
-      0.2,
-      0.45,
-      0.1,
-      1
-     ],
-     "stroke_width": 0.06,
-     "corner_radius": 0.0,
-     "dashes": 0.0,
-     "dash_duty": 0.5,
-     "sweep_start": 0.0,
-     "sweep_turns": 1.0,
-     "blend": "over",
-     "layer": 7
-    }
-   }
-  },
-  {
-   "id": "stripe-0",
-   "name": "Stripe 0",
-   "transform_3d": {
-    "position": [
-     -16.0,
-     -5.2,
-     2.2
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     0.9,
-     0.25,
-     1
-    ]
-   },
-   "components": {
-    "sindri.shape": {
-     "kind": "rect",
-     "count": 4.0,
-     "fill": [
-      0.8,
-      0.72,
-      0.44,
-      1
-     ],
-     "stroke": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "stroke_width": 0.0,
-     "corner_radius": 0.1,
-     "dashes": 0.0,
-     "dash_duty": 0.5,
-     "sweep_start": 0.0,
-     "sweep_turns": 1.0,
-     "blend": "over",
-     "layer": 7
     },
     "sindri.script": {
      "source": "scripts/drift.decay",
      "script": "Drift",
      "properties": {
-      "factor": 1.0,
-      "span": 32.0
+      "factor": 0.85,
+      "idle": 0.075,
+      "span": 36
      }
     }
    }
   },
   {
-   "id": "stripe-1",
-   "name": "Stripe 1",
+   "id": "foam-0",
+   "name": "foam-0",
    "transform_3d": {
     "position": [
-     -14.0,
-     -5.2,
-     2.2
+     -14,
+     -5.86,
+     2
     ],
     "rotation": [
      0,
@@ -3328,54 +2401,42 @@
      1
     ],
     "scale": [
-     0.9,
-     0.25,
+     6.015,
+     1.45,
      1
     ]
    },
    "components": {
-    "sindri.shape": {
-     "kind": "rect",
-     "count": 4.0,
-     "fill": [
-      0.8,
-      0.72,
-      0.44,
+    "sindri.sprite": {
+     "texture": "art/surf.png",
+     "unlit": true,
+     "tint": [
+      1,
+      1,
+      1,
       1
      ],
-     "stroke": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "stroke_width": 0.0,
-     "corner_radius": 0.1,
-     "dashes": 0.0,
-     "dash_duty": 0.5,
-     "sweep_start": 0.0,
-     "sweep_turns": 1.0,
-     "blend": "over",
      "layer": 7
     },
     "sindri.script": {
      "source": "scripts/drift.decay",
      "script": "Drift",
      "properties": {
-      "factor": 1.0,
-      "span": 32.0
+      "factor": 1.32,
+      "idle": 0.16,
+      "span": 36
      }
     }
    }
   },
   {
-   "id": "stripe-2",
-   "name": "Stripe 2",
+   "id": "swell-1",
+   "name": "swell-1",
    "transform_3d": {
     "position": [
-     -12.0,
-     -5.2,
-     2.2
+     -9,
+     -5.36,
+     2
     ],
     "rotation": [
      0,
@@ -3384,54 +2445,42 @@
      1
     ],
     "scale": [
-     0.9,
-     0.25,
+     6.015,
+     1.45,
      1
     ]
    },
    "components": {
-    "sindri.shape": {
-     "kind": "rect",
-     "count": 4.0,
-     "fill": [
-      0.8,
-      0.72,
-      0.44,
+    "sindri.sprite": {
+     "texture": "art/surf.png",
+     "unlit": true,
+     "tint": [
+      1,
+      1,
+      1,
       1
      ],
-     "stroke": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "stroke_width": 0.0,
-     "corner_radius": 0.1,
-     "dashes": 0.0,
-     "dash_duty": 0.5,
-     "sweep_start": 0.0,
-     "sweep_turns": 1.0,
-     "blend": "over",
-     "layer": 7
+     "layer": 6
     },
     "sindri.script": {
      "source": "scripts/drift.decay",
      "script": "Drift",
      "properties": {
-      "factor": 1.0,
-      "span": 32.0
+      "factor": 0.85,
+      "idle": 0.075,
+      "span": 36
      }
     }
    }
   },
   {
-   "id": "stripe-3",
-   "name": "Stripe 3",
+   "id": "foam-1",
+   "name": "foam-1",
    "transform_3d": {
     "position": [
-     -10.0,
-     -5.2,
-     2.2
+     -8,
+     -5.86,
+     2
     ],
     "rotation": [
      0,
@@ -3440,54 +2489,42 @@
      1
     ],
     "scale": [
-     0.9,
-     0.25,
+     6.015,
+     1.45,
      1
     ]
    },
    "components": {
-    "sindri.shape": {
-     "kind": "rect",
-     "count": 4.0,
-     "fill": [
-      0.8,
-      0.72,
-      0.44,
+    "sindri.sprite": {
+     "texture": "art/surf.png",
+     "unlit": true,
+     "tint": [
+      1,
+      1,
+      1,
       1
      ],
-     "stroke": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "stroke_width": 0.0,
-     "corner_radius": 0.1,
-     "dashes": 0.0,
-     "dash_duty": 0.5,
-     "sweep_start": 0.0,
-     "sweep_turns": 1.0,
-     "blend": "over",
      "layer": 7
     },
     "sindri.script": {
      "source": "scripts/drift.decay",
      "script": "Drift",
      "properties": {
-      "factor": 1.0,
-      "span": 32.0
+      "factor": 1.32,
+      "idle": 0.16,
+      "span": 36
      }
     }
    }
   },
   {
-   "id": "stripe-4",
-   "name": "Stripe 4",
+   "id": "swell-2",
+   "name": "swell-2",
    "transform_3d": {
     "position": [
-     -8.0,
-     -5.2,
-     2.2
+     -3,
+     -5.36,
+     2
     ],
     "rotation": [
      0,
@@ -3496,54 +2533,42 @@
      1
     ],
     "scale": [
-     0.9,
-     0.25,
+     6.015,
+     1.45,
      1
     ]
    },
    "components": {
-    "sindri.shape": {
-     "kind": "rect",
-     "count": 4.0,
-     "fill": [
-      0.8,
-      0.72,
-      0.44,
+    "sindri.sprite": {
+     "texture": "art/surf.png",
+     "unlit": true,
+     "tint": [
+      1,
+      1,
+      1,
       1
      ],
-     "stroke": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "stroke_width": 0.0,
-     "corner_radius": 0.1,
-     "dashes": 0.0,
-     "dash_duty": 0.5,
-     "sweep_start": 0.0,
-     "sweep_turns": 1.0,
-     "blend": "over",
-     "layer": 7
+     "layer": 6
     },
     "sindri.script": {
      "source": "scripts/drift.decay",
      "script": "Drift",
      "properties": {
-      "factor": 1.0,
-      "span": 32.0
+      "factor": 0.85,
+      "idle": 0.075,
+      "span": 36
      }
     }
    }
   },
   {
-   "id": "stripe-5",
-   "name": "Stripe 5",
+   "id": "foam-2",
+   "name": "foam-2",
    "transform_3d": {
     "position": [
-     -6.0,
-     -5.2,
-     2.2
+     -2,
+     -5.86,
+     2
     ],
     "rotation": [
      0,
@@ -3552,54 +2577,42 @@
      1
     ],
     "scale": [
-     0.9,
-     0.25,
+     6.015,
+     1.45,
      1
     ]
    },
    "components": {
-    "sindri.shape": {
-     "kind": "rect",
-     "count": 4.0,
-     "fill": [
-      0.8,
-      0.72,
-      0.44,
+    "sindri.sprite": {
+     "texture": "art/surf.png",
+     "unlit": true,
+     "tint": [
+      1,
+      1,
+      1,
       1
      ],
-     "stroke": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "stroke_width": 0.0,
-     "corner_radius": 0.1,
-     "dashes": 0.0,
-     "dash_duty": 0.5,
-     "sweep_start": 0.0,
-     "sweep_turns": 1.0,
-     "blend": "over",
      "layer": 7
     },
     "sindri.script": {
      "source": "scripts/drift.decay",
      "script": "Drift",
      "properties": {
-      "factor": 1.0,
-      "span": 32.0
+      "factor": 1.32,
+      "idle": 0.16,
+      "span": 36
      }
     }
    }
   },
   {
-   "id": "stripe-6",
-   "name": "Stripe 6",
+   "id": "swell-3",
+   "name": "swell-3",
    "transform_3d": {
     "position": [
-     -4.0,
-     -5.2,
-     2.2
+     3,
+     -5.36,
+     2
     ],
     "rotation": [
      0,
@@ -3608,54 +2621,42 @@
      1
     ],
     "scale": [
-     0.9,
-     0.25,
+     6.015,
+     1.45,
      1
     ]
    },
    "components": {
-    "sindri.shape": {
-     "kind": "rect",
-     "count": 4.0,
-     "fill": [
-      0.8,
-      0.72,
-      0.44,
+    "sindri.sprite": {
+     "texture": "art/surf.png",
+     "unlit": true,
+     "tint": [
+      1,
+      1,
+      1,
       1
      ],
-     "stroke": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "stroke_width": 0.0,
-     "corner_radius": 0.1,
-     "dashes": 0.0,
-     "dash_duty": 0.5,
-     "sweep_start": 0.0,
-     "sweep_turns": 1.0,
-     "blend": "over",
-     "layer": 7
+     "layer": 6
     },
     "sindri.script": {
      "source": "scripts/drift.decay",
      "script": "Drift",
      "properties": {
-      "factor": 1.0,
-      "span": 32.0
+      "factor": 0.85,
+      "idle": 0.075,
+      "span": 36
      }
     }
    }
   },
   {
-   "id": "stripe-7",
-   "name": "Stripe 7",
+   "id": "foam-3",
+   "name": "foam-3",
    "transform_3d": {
     "position": [
-     -2.0,
-     -5.2,
-     2.2
+     4,
+     -5.86,
+     2
     ],
     "rotation": [
      0,
@@ -3664,54 +2665,42 @@
      1
     ],
     "scale": [
-     0.9,
-     0.25,
+     6.015,
+     1.45,
      1
     ]
    },
    "components": {
-    "sindri.shape": {
-     "kind": "rect",
-     "count": 4.0,
-     "fill": [
-      0.8,
-      0.72,
-      0.44,
+    "sindri.sprite": {
+     "texture": "art/surf.png",
+     "unlit": true,
+     "tint": [
+      1,
+      1,
+      1,
       1
      ],
-     "stroke": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "stroke_width": 0.0,
-     "corner_radius": 0.1,
-     "dashes": 0.0,
-     "dash_duty": 0.5,
-     "sweep_start": 0.0,
-     "sweep_turns": 1.0,
-     "blend": "over",
      "layer": 7
     },
     "sindri.script": {
      "source": "scripts/drift.decay",
      "script": "Drift",
      "properties": {
-      "factor": 1.0,
-      "span": 32.0
+      "factor": 1.32,
+      "idle": 0.16,
+      "span": 36
      }
     }
    }
   },
   {
-   "id": "stripe-8",
-   "name": "Stripe 8",
+   "id": "swell-4",
+   "name": "swell-4",
    "transform_3d": {
     "position": [
-     0.0,
-     -5.2,
-     2.2
+     9,
+     -5.36,
+     2
     ],
     "rotation": [
      0,
@@ -3720,54 +2709,42 @@
      1
     ],
     "scale": [
-     0.9,
-     0.25,
+     6.015,
+     1.45,
      1
     ]
    },
    "components": {
-    "sindri.shape": {
-     "kind": "rect",
-     "count": 4.0,
-     "fill": [
-      0.8,
-      0.72,
-      0.44,
+    "sindri.sprite": {
+     "texture": "art/surf.png",
+     "unlit": true,
+     "tint": [
+      1,
+      1,
+      1,
       1
      ],
-     "stroke": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "stroke_width": 0.0,
-     "corner_radius": 0.1,
-     "dashes": 0.0,
-     "dash_duty": 0.5,
-     "sweep_start": 0.0,
-     "sweep_turns": 1.0,
-     "blend": "over",
-     "layer": 7
+     "layer": 6
     },
     "sindri.script": {
      "source": "scripts/drift.decay",
      "script": "Drift",
      "properties": {
-      "factor": 1.0,
-      "span": 32.0
+      "factor": 0.85,
+      "idle": 0.075,
+      "span": 36
      }
     }
    }
   },
   {
-   "id": "stripe-9",
-   "name": "Stripe 9",
+   "id": "foam-4",
+   "name": "foam-4",
    "transform_3d": {
     "position": [
-     2.0,
-     -5.2,
-     2.2
+     10,
+     -5.86,
+     2
     ],
     "rotation": [
      0,
@@ -3776,54 +2753,42 @@
      1
     ],
     "scale": [
-     0.9,
-     0.25,
+     6.015,
+     1.45,
      1
     ]
    },
    "components": {
-    "sindri.shape": {
-     "kind": "rect",
-     "count": 4.0,
-     "fill": [
-      0.8,
-      0.72,
-      0.44,
+    "sindri.sprite": {
+     "texture": "art/surf.png",
+     "unlit": true,
+     "tint": [
+      1,
+      1,
+      1,
       1
      ],
-     "stroke": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "stroke_width": 0.0,
-     "corner_radius": 0.1,
-     "dashes": 0.0,
-     "dash_duty": 0.5,
-     "sweep_start": 0.0,
-     "sweep_turns": 1.0,
-     "blend": "over",
      "layer": 7
     },
     "sindri.script": {
      "source": "scripts/drift.decay",
      "script": "Drift",
      "properties": {
-      "factor": 1.0,
-      "span": 32.0
+      "factor": 1.32,
+      "idle": 0.16,
+      "span": 36
      }
     }
    }
   },
   {
-   "id": "stripe-10",
-   "name": "Stripe 10",
+   "id": "swell-5",
+   "name": "swell-5",
    "transform_3d": {
     "position": [
-     4.0,
-     -5.2,
-     2.2
+     15,
+     -5.36,
+     2
     ],
     "rotation": [
      0,
@@ -3832,54 +2797,42 @@
      1
     ],
     "scale": [
-     0.9,
-     0.25,
+     6.015,
+     1.45,
      1
     ]
    },
    "components": {
-    "sindri.shape": {
-     "kind": "rect",
-     "count": 4.0,
-     "fill": [
-      0.8,
-      0.72,
-      0.44,
+    "sindri.sprite": {
+     "texture": "art/surf.png",
+     "unlit": true,
+     "tint": [
+      1,
+      1,
+      1,
       1
      ],
-     "stroke": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "stroke_width": 0.0,
-     "corner_radius": 0.1,
-     "dashes": 0.0,
-     "dash_duty": 0.5,
-     "sweep_start": 0.0,
-     "sweep_turns": 1.0,
-     "blend": "over",
-     "layer": 7
+     "layer": 6
     },
     "sindri.script": {
      "source": "scripts/drift.decay",
      "script": "Drift",
      "properties": {
-      "factor": 1.0,
-      "span": 32.0
+      "factor": 0.85,
+      "idle": 0.075,
+      "span": 36
      }
     }
    }
   },
   {
-   "id": "stripe-11",
-   "name": "Stripe 11",
+   "id": "foam-5",
+   "name": "foam-5",
    "transform_3d": {
     "position": [
-     6.0,
-     -5.2,
-     2.2
+     16,
+     -5.86,
+     2
     ],
     "rotation": [
      0,
@@ -3888,266 +2841,30 @@
      1
     ],
     "scale": [
-     0.9,
-     0.25,
+     6.015,
+     1.45,
      1
     ]
    },
    "components": {
-    "sindri.shape": {
-     "kind": "rect",
-     "count": 4.0,
-     "fill": [
-      0.8,
-      0.72,
-      0.44,
+    "sindri.sprite": {
+     "texture": "art/surf.png",
+     "unlit": true,
+     "tint": [
+      1,
+      1,
+      1,
       1
      ],
-     "stroke": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "stroke_width": 0.0,
-     "corner_radius": 0.1,
-     "dashes": 0.0,
-     "dash_duty": 0.5,
-     "sweep_start": 0.0,
-     "sweep_turns": 1.0,
-     "blend": "over",
      "layer": 7
     },
     "sindri.script": {
      "source": "scripts/drift.decay",
      "script": "Drift",
      "properties": {
-      "factor": 1.0,
-      "span": 32.0
-     }
-    }
-   }
-  },
-  {
-   "id": "stripe-12",
-   "name": "Stripe 12",
-   "transform_3d": {
-    "position": [
-     8.0,
-     -5.2,
-     2.2
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     0.9,
-     0.25,
-     1
-    ]
-   },
-   "components": {
-    "sindri.shape": {
-     "kind": "rect",
-     "count": 4.0,
-     "fill": [
-      0.8,
-      0.72,
-      0.44,
-      1
-     ],
-     "stroke": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "stroke_width": 0.0,
-     "corner_radius": 0.1,
-     "dashes": 0.0,
-     "dash_duty": 0.5,
-     "sweep_start": 0.0,
-     "sweep_turns": 1.0,
-     "blend": "over",
-     "layer": 7
-    },
-    "sindri.script": {
-     "source": "scripts/drift.decay",
-     "script": "Drift",
-     "properties": {
-      "factor": 1.0,
-      "span": 32.0
-     }
-    }
-   }
-  },
-  {
-   "id": "stripe-13",
-   "name": "Stripe 13",
-   "transform_3d": {
-    "position": [
-     10.0,
-     -5.2,
-     2.2
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     0.9,
-     0.25,
-     1
-    ]
-   },
-   "components": {
-    "sindri.shape": {
-     "kind": "rect",
-     "count": 4.0,
-     "fill": [
-      0.8,
-      0.72,
-      0.44,
-      1
-     ],
-     "stroke": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "stroke_width": 0.0,
-     "corner_radius": 0.1,
-     "dashes": 0.0,
-     "dash_duty": 0.5,
-     "sweep_start": 0.0,
-     "sweep_turns": 1.0,
-     "blend": "over",
-     "layer": 7
-    },
-    "sindri.script": {
-     "source": "scripts/drift.decay",
-     "script": "Drift",
-     "properties": {
-      "factor": 1.0,
-      "span": 32.0
-     }
-    }
-   }
-  },
-  {
-   "id": "stripe-14",
-   "name": "Stripe 14",
-   "transform_3d": {
-    "position": [
-     12.0,
-     -5.2,
-     2.2
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     0.9,
-     0.25,
-     1
-    ]
-   },
-   "components": {
-    "sindri.shape": {
-     "kind": "rect",
-     "count": 4.0,
-     "fill": [
-      0.8,
-      0.72,
-      0.44,
-      1
-     ],
-     "stroke": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "stroke_width": 0.0,
-     "corner_radius": 0.1,
-     "dashes": 0.0,
-     "dash_duty": 0.5,
-     "sweep_start": 0.0,
-     "sweep_turns": 1.0,
-     "blend": "over",
-     "layer": 7
-    },
-    "sindri.script": {
-     "source": "scripts/drift.decay",
-     "script": "Drift",
-     "properties": {
-      "factor": 1.0,
-      "span": 32.0
-     }
-    }
-   }
-  },
-  {
-   "id": "stripe-15",
-   "name": "Stripe 15",
-   "transform_3d": {
-    "position": [
-     14.0,
-     -5.2,
-     2.2
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     0.9,
-     0.25,
-     1
-    ]
-   },
-   "components": {
-    "sindri.shape": {
-     "kind": "rect",
-     "count": 4.0,
-     "fill": [
-      0.8,
-      0.72,
-      0.44,
-      1
-     ],
-     "stroke": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "stroke_width": 0.0,
-     "corner_radius": 0.1,
-     "dashes": 0.0,
-     "dash_duty": 0.5,
-     "sweep_start": 0.0,
-     "sweep_turns": 1.0,
-     "blend": "over",
-     "layer": 7
-    },
-    "sindri.script": {
-     "source": "scripts/drift.decay",
-     "script": "Drift",
-     "properties": {
-      "factor": 1.0,
-      "span": 32.0
+      "factor": 1.32,
+      "idle": 0.16,
+      "span": 36
      }
     }
    }
@@ -4248,9 +2965,44 @@
    "components": {}
   },
   {
-   "id": "bird-body",
+   "id": "scarf",
+   "name": "Scarf",
+   "transform_3d": {
+    "position": [
+     -0.62,
+     -0.21,
+     0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     0.83,
+     0.32,
+     1
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "art/scarf.png",
+     "unlit": true,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "layer": 9
+    }
+   },
+   "parent": "bird-look"
+  },
+  {
+   "id": "pilot",
    "name": "BirdBody",
-   "parent": "bird-look",
    "transform_3d": {
     "position": [
      0,
@@ -4264,46 +3016,33 @@
      1
     ],
     "scale": [
+     1.19,
      0.95,
-     0.78,
      1
     ]
    },
    "components": {
-    "sindri.shape": {
-     "kind": "ellipse",
-     "count": 32.0,
-     "fill": [
-      1.0,
-      0.8,
-      0.13,
+    "sindri.sprite": {
+     "texture": "art/pilot.png",
+     "unlit": true,
+     "tint": [
+      1,
+      1,
+      1,
       1
      ],
-     "stroke": [
-      0.2,
-      0.12,
-      0.05,
-      1
-     ],
-     "stroke_width": 0.06,
-     "corner_radius": 0.0,
-     "dashes": 0.0,
-     "dash_duty": 0.5,
-     "sweep_start": 0.0,
-     "sweep_turns": 1.0,
-     "blend": "over",
      "layer": 10
     }
-   }
+   },
+   "parent": "bird-look"
   },
   {
-   "id": "bird-belly",
-   "name": "BirdBelly",
-   "parent": "bird-look",
+   "id": "wing",
+   "name": "BirdWing",
    "transform_3d": {
     "position": [
-     0.08,
-     -0.16,
+     -0.327,
+     -0.086,
      0
     ],
     "rotation": [
@@ -4313,46 +3052,33 @@
      1
     ],
     "scale": [
-     0.6,
-     0.36,
+     0.56,
+     0.32,
      1
     ]
    },
    "components": {
-    "sindri.shape": {
-     "kind": "ellipse",
-     "count": 32.0,
-     "fill": [
-      1.0,
-      0.93,
-      0.6,
+    "sindri.sprite": {
+     "texture": "art/wing.png",
+     "unlit": true,
+     "tint": [
+      1,
+      1,
+      1,
       1
      ],
-     "stroke": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "stroke_width": 0.0,
-     "corner_radius": 0.0,
-     "dashes": 0.0,
-     "dash_duty": 0.5,
-     "sweep_start": 0.0,
-     "sweep_turns": 1.0,
-     "blend": "over",
      "layer": 11
     }
-   }
+   },
+   "parent": "bird-look"
   },
   {
-   "id": "bird-eye",
-   "name": "BirdEye",
-   "parent": "bird-look",
+   "id": "Title",
+   "name": "Title",
    "transform_3d": {
     "position": [
-     0.22,
-     0.16,
+     0,
+     0.57,
      0
     ],
     "rotation": [
@@ -4362,46 +3088,32 @@
      1
     ],
     "scale": [
-     0.34,
-     0.36,
+     1.63,
+     0.536,
      1
     ]
    },
    "components": {
-    "sindri.shape": {
-     "kind": "ellipse",
-     "count": 32.0,
-     "fill": [
+    "sindri.ui.image": {
+     "texture": "art/logo.png",
+     "anchor": "center",
+     "layer": 100,
+     "tint": [
       1,
       1,
       1,
       1
-     ],
-     "stroke": [
-      0.2,
-      0.12,
-      0.05,
-      1
-     ],
-     "stroke_width": 0.06,
-     "corner_radius": 0.0,
-     "dashes": 0.0,
-     "dash_duty": 0.5,
-     "sweep_start": 0.0,
-     "sweep_turns": 1.0,
-     "blend": "over",
-     "layer": 12
+     ]
     }
    }
   },
   {
-   "id": "bird-pupil",
-   "name": "BirdPupil",
-   "parent": "bird-look",
+   "id": "Launch",
+   "name": "Launch",
    "transform_3d": {
     "position": [
-     0.29,
-     0.16,
+     0,
+     -0.39,
      0
     ],
     "rotation": [
@@ -4411,46 +3123,32 @@
      1
     ],
     "scale": [
-     0.1,
-     0.16,
+     0.76,
+     0.182,
      1
     ]
    },
    "components": {
-    "sindri.shape": {
-     "kind": "ellipse",
-     "count": 32.0,
-     "fill": [
-      0.1,
-      0.08,
-      0.08,
+    "sindri.ui.image": {
+     "texture": "art/start.png",
+     "anchor": "center",
+     "layer": 100,
+     "tint": [
+      1,
+      1,
+      1,
       1
-     ],
-     "stroke": [
-      0,
-      0,
-      0,
-      0
-     ],
-     "stroke_width": 0.0,
-     "corner_radius": 0.0,
-     "dashes": 0.0,
-     "dash_duty": 0.5,
-     "sweep_start": 0.0,
-     "sweep_turns": 1.0,
-     "blend": "over",
-     "layer": 13
+     ]
     }
    }
   },
   {
-   "id": "bird-beak",
-   "name": "BirdBeak",
-   "parent": "bird-look",
+   "id": "Hint",
+   "name": "Hint",
    "transform_3d": {
     "position": [
-     0.46,
-     -0.06,
+     0.052,
+     -0.383,
      0
     ],
     "rotation": [
@@ -4460,46 +3158,38 @@
      1
     ],
     "scale": [
-     0.42,
-     0.2,
+     1,
+     1,
      1
     ]
    },
    "components": {
-    "sindri.shape": {
-     "kind": "ellipse",
-     "count": 32.0,
-     "fill": [
-      1.0,
-      0.45,
-      0.15,
+    "sindri.ui.text": {
+     "anchor": "center",
+     "color": [
+      0.005,
+      0.025,
+      0.065,
       1
      ],
-     "stroke": [
-      0.2,
-      0.12,
-      0.05,
-      1
-     ],
-     "stroke_width": 0.06,
-     "corner_radius": 0.0,
-     "dashes": 0.0,
-     "dash_duty": 0.5,
-     "sweep_start": 0.0,
-     "sweep_turns": 1.0,
-     "blend": "over",
-     "layer": 12
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.079,
+     "layer": 200,
+     "line_height": 0.0869,
+     "text": "TAP TO FLY",
+     "case": "as_written",
+     "letter_spacing": 0.004,
+     "bold": false
     }
    }
   },
   {
-   "id": "bird-wing",
-   "name": "BirdWing",
-   "parent": "bird-look",
+   "id": "Counter",
+   "name": "Counter",
    "transform_3d": {
     "position": [
-     -0.2,
-     -0.02,
+     0,
+     0.82,
      0
     ],
     "rotation": [
@@ -4510,44 +3200,31 @@
     ],
     "scale": [
      0.46,
-     0.3,
+     0.176,
      1
     ]
    },
    "components": {
-    "sindri.shape": {
-     "kind": "ellipse",
-     "count": 32.0,
-     "fill": [
-      1.0,
-      0.97,
-      0.85,
+    "sindri.ui.image": {
+     "texture": "art/counter.png",
+     "anchor": "center",
+     "layer": 100,
+     "tint": [
+      1,
+      1,
+      1,
       1
-     ],
-     "stroke": [
-      0.2,
-      0.12,
-      0.05,
-      1
-     ],
-     "stroke_width": 0.06,
-     "corner_radius": 0.0,
-     "dashes": 0.0,
-     "dash_duty": 0.5,
-     "sweep_start": 0.0,
-     "sweep_turns": 1.0,
-     "blend": "over",
-     "layer": 12
+     ]
     }
    }
   },
   {
-   "id": "score-label",
+   "id": "ScoreLabel",
    "name": "ScoreLabel",
    "transform_3d": {
     "position": [
-     0,
-     0.72,
+     0.052,
+     0.825,
      0
     ],
     "rotation": [
@@ -4567,14 +3244,14 @@
      "anchor": "center",
      "color": [
       1,
-      1,
-      1,
+      0.95,
+      0.8,
       1
      ],
      "font": "fonts/ChakraPetch-Bold.ttf",
-     "font_size": 0.16,
+     "font_size": 0.117,
      "layer": 200,
-     "line_height": 0.17600000000000002,
+     "line_height": 0.1287,
      "text": "{}",
      "case": "as_written",
      "letter_spacing": 0.004,
@@ -4583,12 +3260,12 @@
    }
   },
   {
-   "id": "hint",
-   "name": "Hint",
+   "id": "Ticket",
+   "name": "Ticket",
    "transform_3d": {
     "position": [
      0,
-     -0.35,
+     0.14,
      0
     ],
     "rotation": [
@@ -4598,79 +3275,32 @@
      1
     ],
     "scale": [
-     1,
-     1,
+     0.78,
+     0.4875,
      1
     ]
    },
    "components": {
-    "sindri.ui.text": {
+    "sindri.ui.image": {
+     "texture": "art/ticket.png",
      "anchor": "center",
-     "color": [
+     "layer": 100,
+     "tint": [
       1,
       1,
       1,
       1
-     ],
-     "font": "fonts/ChakraPetch-Bold.ttf",
-     "font_size": 0.07,
-     "layer": 200,
-     "line_height": 0.07700000000000001,
-     "text": "TAP TO FLAP",
-     "case": "as_written",
-     "letter_spacing": 0.004,
-     "bold": false
+     ]
     }
    }
   },
   {
-   "id": "title",
-   "name": "Title",
-   "transform_3d": {
-    "position": [
-     0,
-     0.4,
-     0
-    ],
-    "rotation": [
-     0,
-     0,
-     0,
-     1
-    ],
-    "scale": [
-     1,
-     1,
-     1
-    ]
-   },
-   "components": {
-    "sindri.ui.text": {
-     "anchor": "center",
-     "color": [
-      1.0,
-      0.85,
-      0.2,
-      1
-     ],
-     "font": "fonts/ChakraPetch-Bold.ttf",
-     "font_size": 0.14,
-     "layer": 200,
-     "line_height": 0.15400000000000003,
-     "text": "FLAPPY",
-     "case": "as_written",
-     "letter_spacing": 0.004,
-     "bold": false
-    }
-   }
-  },
-  {
-   "id": "game-over",
+   "id": "GameOver",
    "name": "GameOver",
    "transform_3d": {
     "position": [
      0,
-     0.3,
+     0.254,
      0
     ],
     "rotation": [
@@ -4689,16 +3319,16 @@
     "sindri.ui.text": {
      "anchor": "center",
      "color": [
-      1.0,
-      0.42,
-      0.3,
+      1,
+      0.95,
+      0.8,
       1
      ],
      "font": "fonts/ChakraPetch-Bold.ttf",
-     "font_size": 0.12,
+     "font_size": 0.064,
      "layer": 200,
-     "line_height": 0.132,
-     "text": "GAME OVER",
+     "line_height": 0.0704,
+     "text": "FLIGHT OVER",
      "case": "as_written",
      "letter_spacing": 0.004,
      "bold": false
@@ -4706,12 +3336,12 @@
    }
   },
   {
-   "id": "best-label",
-   "name": "BestLabel",
+   "id": "ScoreTitle",
+   "name": "ScoreTitle",
    "transform_3d": {
     "position": [
-     0,
-     0.12,
+     -0.19,
+     0.13,
      0
     ],
     "rotation": [
@@ -4730,16 +3360,139 @@
     "sindri.ui.text": {
      "anchor": "center",
      "color": [
-      1,
-      1,
-      1,
+      0.005,
+      0.025,
+      0.065,
       1
      ],
      "font": "fonts/ChakraPetch-Bold.ttf",
-     "font_size": 0.07,
+     "font_size": 0.044,
      "layer": 200,
-     "line_height": 0.07700000000000001,
-     "text": "BEST {}",
+     "line_height": 0.0484,
+     "text": "SCORE",
+     "case": "as_written",
+     "letter_spacing": 0.004,
+     "bold": false
+    }
+   }
+  },
+  {
+   "id": "ScoreValue",
+   "name": "ScoreValue",
+   "transform_3d": {
+    "position": [
+     -0.19,
+     0.038,
+     0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "anchor": "center",
+     "color": [
+      0.005,
+      0.025,
+      0.065,
+      1
+     ],
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.089,
+     "layer": 200,
+     "line_height": 0.0979,
+     "text": "{}",
+     "case": "as_written",
+     "letter_spacing": 0.004,
+     "bold": false
+    }
+   }
+  },
+  {
+   "id": "BestTitle",
+   "name": "BestTitle",
+   "transform_3d": {
+    "position": [
+     0.19,
+     0.13,
+     0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "anchor": "center",
+     "color": [
+      0.005,
+      0.025,
+      0.065,
+      1
+     ],
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.044,
+     "layer": 200,
+     "line_height": 0.0484,
+     "text": "BEST",
+     "case": "as_written",
+     "letter_spacing": 0.004,
+     "bold": false
+    }
+   }
+  },
+  {
+   "id": "BestValue",
+   "name": "BestValue",
+   "transform_3d": {
+    "position": [
+     0.19,
+     0.038,
+     0
+    ],
+    "rotation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "anchor": "center",
+     "color": [
+      0.005,
+      0.025,
+      0.065,
+      1
+     ],
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.089,
+     "layer": 200,
+     "line_height": 0.0979,
+     "text": "{}",
      "case": "as_written",
      "letter_spacing": 0.004,
      "bold": false

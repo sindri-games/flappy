@@ -1,8 +1,8 @@
-# Flappy
+# Flappy · Air Mail
 
 Play it at <https://sindri-games.github.io/flappy/>.
 
-A tiny side-view arcade genre showcase for Sindri: one-button flight through an endless line of gaps.
+Fly a seaside mail route with one button. Each pair of striped beacons you pass adds one delivery to the score.
 
 The game exists to prove a compact, readable Decay-first arcade loop rather than to reproduce the original Flappy Bird art or branding. Gameplay is authored in the scene and Decay: flap impulse, gravity-driven flight, scrolling obstacles, scoring, collision death, and restart.
 
@@ -11,7 +11,18 @@ The game exists to prove a compact, readable Decay-first arcade loop rather than
 - **Tap / click / Space / W / Arrow Up** — flap
 - **The same, a moment after a crash** — restart
 
-Gaps change height every lap, the course speeds up as the score climbs, and the sky, hills, and ground scroll in parallax.
+Gaps change height every lap and the course speeds up as the score climbs.
+The envelope counts deliveries. The flight ticket shows the score and the
+best run of the session.
+
+## Parallax
+
+`assets/scripts/coast.decay` moves the distant bay a little as the courier
+climbs and crosses the coast. Clouds, gulls, sailboats and two rows of waves
+use `Drift` in `assets/flappy.scene`. Each layer has a fraction of the course
+speed for flight and a separate idle speed. The near waves pass faster than
+the towers. Each wave row spans 36 world units with six tiles spaced six
+units apart and a slight overlap to keep seams closed.
 
 ## Scope
 

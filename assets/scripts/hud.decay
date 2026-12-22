@@ -1,26 +1,50 @@
-// Score, title, and game-over text.
+// Screen dimensions use half the viewport height as one unit.
 script Hud {
-    var score: Entity = null;
-    var hint: Entity = null;
-    var title: Entity = null;
-    var over: Entity = null;
-    var best: Entity = null;
-
-    fn start() {
-        this.score = World.find("ScoreLabel");
-        this.hint = World.find("Hint");
-        this.title = World.find("Title");
-        this.over = World.find("GameOver");
-        this.best = World.find("BestLabel");
-    }
+    var clock: number = 0.0;
+    var last: number = 0.0;
+    var pop: number = 0.0;
 
     fn update(dt: number) {
-        Ui.set_number(this.score, Game.score);
-        Ui.set_number(this.best, Game.best);
-        World.set_active(this.score, Game.started);
-        World.set_active(this.title, !Game.started && !Game.dead);
-        World.set_active(this.hint, !Game.started || (Game.dead && Game.dead_time > 0.6));
-        World.set_active(this.over, Game.dead);
-        World.set_active(this.best, Game.dead);
+        this.clock += dt;
+        let waiting = !Game.started;
+        let playing = Game.started && !Game.dead;
+        let ready = waiting || (Game.dead && Game.dead_time > 0.6);
+        let logo = World.find("Title");
+        World.set_active(logo, waiting);
+        let width = min(1.63, Viewport.aspect * 1.85);
+        logo.transform.scale = Vec3(width, width * 0.329, 1.0);
+        logo.transform.position.y = 0.57 + 0.015 * sin(this.clock * 3.0);
+
+        let launch = World.find("Launch");
+        let hint = World.find("Hint");
+        World.set_active(launch, ready);
+        World.set_active(hint, ready);
+        let y = -0.39 + 0.012 * sin(this.clock * 4.0);
+        launch.transform.position.y = y;
+        hint.transform.position.y = y + 0.008;
+        if waiting { Ui.set_text(hint, "TAP TO FLY"); }
+        else { Ui.set_text(hint, "TRY AGAIN"); }
+
+        let counter = World.find("Counter");
+        let score = World.find("ScoreLabel");
+        World.set_active(counter, playing);
+        World.set_active(score, playing);
+        if playing {
+            if Game.score > this.last { this.pop = 0.18; }
+            this.pop = max(0.0, this.pop - dt);
+            let jump = 0.034 * sin(this.pop * 17.45);
+            counter.transform.position.y = 0.82 + jump;
+            score.transform.position.y = 0.825 + jump;
+            Ui.set_number(score, Game.score);
+        }
+        this.last = Game.score;
+
+        for name in ["Ticket", "GameOver", "ScoreTitle", "BestTitle", "ScoreValue", "BestValue"] {
+            World.set_active(World.find(name), Game.dead);
+        }
+        if Game.dead {
+            Ui.set_number(World.find("ScoreValue"), Game.score);
+            Ui.set_number(World.find("BestValue"), Game.best);
+        }
     }
 }
